@@ -129,7 +129,7 @@ const M=[
 {n:'Sus + jos',lv:[3],p:'TB',s:180,d:'Căldură clasică de sus și de jos, fără ventilator.',g:'Pentru: cozonac, prăjituri, budinci la cuptor. O singură tavă.'},
 {n:'Sus + jos cu ventilator',lv:[3],p:'TBF',s:170,d:'Căldura de sus și de jos e împrăștiată repede și egal de ventilator.',g:'Pentru: plăcinte, legume la tavă, fripturi. O singură tavă, cu circa 20° mai puțin decât la sus + jos.'},
 {n:'Aer cald',lv:[2],p:'CF',s:160,d:'Încălzește rezistența din spate, iar ventilatorul duce aerul cald peste tot.',g:'Pentru: mai multe tăvi odată, fursecuri. De obicei nu cere preîncălzire.'},
-{n:'Căldură jos / curățare',lv:[2],p:'WB',s:100,d:'Lucrează doar rezistența de jos. Bună pentru pizza și pentru rumenit dedesubt.',g:'Curățare: scoate accesoriile, pune 500 ml apă în tavă pe nivelul 2, 100°, 25 de minute. Deschide atent, iese abur fierbinte, apoi șterge.'},
+{n:'Căldură jos / curățare',lv:[2],p:'WB',s:100,d:'La gătit: lucrează doar rezistența de jos. Rumenește blatul la final, fără apă în tavă.',g:'Doar la curățare: scoate accesoriile, pune 500 ml apă în tavă pe nivelul 2, 100°, 25 de minute. Deschide atent, iese abur fierbinte, apoi șterge.'},
 {n:'Grill cu ventilator',lv:[4],p:'GF',s:200,d:'Grill mai blând, cu aerul împrăștiat de ventilator.',g:'Pentru: porții mici și medii. Întoarce la jumătatea timpului. Ușa închisă, o tavă dedesubt pentru grăsime.'},
 {n:'Grill cu frigare',lv:[1],p:'GR',s:250,d:'Grill la putere mare, cu frigarea rotativă.',g:'Pentru: pui la frigare, bucăți mari de carne. Ușa închisă, o tavă dedesubt pentru grăsime.'},
 {n:'Gătire 3D',lv:[2],p:'TBCF',s:180,d:'Lucrează împreună căldura de sus, cea de jos și aerul cald, ca să coacă repede și egal pe toate părțile.',g:'Pentru: plăcinte, tăvi pline. O singură tavă.'}];
@@ -167,8 +167,8 @@ const draw=()=>{
  $('kt').querySelector('.mid').innerHTML=big(v?v+'°':0);
  T.className=m>1&&v?'':'txt';
  T.textContent=!m?new Date().toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'}):m===1?'Fără căldură':v?v+'°':'Alege temperatura';
- $('n').textContent=f.n;[...$('ex').children].forEach((e,i)=>e.className=(rec?i===M.length:i===m)?'on':'');
- for(const e of document.querySelectorAll('#oven [data-p]')){const p=e.dataset.p;e.classList.toggle('on',f.p.includes(p)&&!(p==='R'&&rec)&&(heat||'FRWS'.includes(p)))}
+ $('n').textContent=rec&&m===5?'Căldură jos':f.n;[...$('ex').children].forEach((e,i)=>e.className=(rec?i===M.length:i===m)?'on':'');
+ for(const e of document.querySelectorAll('#oven [data-p]')){const p=e.dataset.p;e.classList.toggle('on',f.p.includes(p)&&!((p==='R'||p==='W')&&rec)&&(heat||'FRWS'.includes(p)))}
  $('km').setAttribute('aria-label','Funcție: '+f.n);
  $('kt').setAttribute('aria-label','Temperatură: '+(v?v+' grade':'oprit'));
  M.forEach((_,i)=>i&&$('f'+i).setAttribute('aria-pressed',i===m));live()};
@@ -181,7 +181,7 @@ M.forEach((f,i)=>{if(i)$('f'+i).onclick=()=>{rec=null;$('rs').hidden=true;m=i;if
 // ---- Gătit: [funcție, temperatură, minute min, minute max, text]
 const MAN='Din tabelul de coacere al manualului Beko FSMT61330DXT. Timpii sunt orientativi.';
 const R=[
-{id:'pizza',n:'Pizza',lv:[2],pre:1,s:[[2,220,15,20,'Coace până se rumenește marginea. Manualul recomandă 200–220°.']],src:MAN},
+{id:'pizza',n:'Pizza',lv:[2],pre:1,s:[[2,220,12,15,'Coace până se rumenește marginea. Dacă sari peste pasul 2, las-o 15–20 minute în total.'],[5,220,3,5,'Opțional, dacă blatul e încă moale. Fără apă în tavă. Ridică marginea și verifică des.']],src:'Funcția Sus + jos, nivelul 2, 200–220° și 15–20 de minute sunt din manual. Pasul 2, pentru blat crocant, e sfatul meu.'},
 {id:'pui',n:'Pui întreg',lv:[2],kg:1.5,s:k=>{const t=Math.max(55,Math.round((60+(k-1.5)*50)/5)*5);return[[8,250,15,15,'Pornește tare, pentru piele crocantă.'],[8,180,t-20,t-10,'Lasă temperatura la 180–190° și unge puiul cu zeama din tavă.']]},ok:74,end:'Verifică în partea cea mai groasă a pulpei, fără să atingi osul. Lasă-l 10 minute înainte să-l tai.',src:'Funcția, nivelul și temperaturile sunt din manual. Manualul nu dă greutatea, așa că timpul după kg e estimat de mine; termometrul decide.'},
 {id:'ceafa',n:'Ceafă de porc',lv:[3],kg:1.5,pre:1,s:k=>{const t=Math.round(k*80/5)*5;return[[3,170,t,t,'Acoperită cu folie, cu puțină apă în tavă.'],[3,190,30,40,'Scoate folia și rumenește.']]},ok:63,end:'63° e minimul sigur, cu 3 minute de odihnă. Pentru ceafă care se rupe cu furculița mergi spre 85–90°. Las-o 15 minute înainte să o tai.',src:'Temperaturi și timpi dintr-o rețetă bzi.ro pentru 1,5 kg, ajustați de mine după greutate. Funcția și nivelul sunt cele din manual pentru friptură.'},
 {id:'gratinati',n:'Cartofi gratinați',lv:[3],pre:1,s:[[3,180,30,35,'Cu cartofi fierți dinainte, felii de 1 cm. Gata când sunt aurii deasupra.']],end:'Cu cartofi cruzi durează mult mai mult: ține-i acoperiți cu folie și încearcă-i cu furculița.',src:'După o rețetă bzi.ro cu smântână și cașcaval.'},
@@ -200,7 +200,7 @@ const R=[
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('cuptor.'+k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem('cuptor.'+k,JSON.stringify(v))}catch{}}};
 // pune butoanele pentru pasul i al preparatului ales
 const setK=(i,d2=d)=>{const q=st0(d2),c=q[i];m=c[0];t=V.indexOf(c[1]);rec={d:d2,i};
- $('rs').hidden=q.length<2;$('rs').innerHTML=q.length<2?'':q.map((x,j)=>`<button id="p${j}" aria-pressed="${j===i}">Pasul ${j+1}: ${x[1]}°</button>`).join('');
+ $('rs').hidden=q.length<2;$('rs').innerHTML=q.length<2?'':q.map((x,j)=>`<button id="p${j}" aria-pressed="${j===i}">Pasul ${j+1}: ${x[0]!==q[0][0]?'doar jos':x[1]+'°'}</button>`).join('');
  if(q.length>1)q.forEach((x,j)=>$('p'+j).onclick=()=>{setK(j,d2);buzz(35,'km','kt')});
  draw()};
 $('set').onclick=()=>{setK(0);location.hash='butoane';buzz(35,'km','kt')};
@@ -216,13 +216,13 @@ const cook=()=>{
  +`<g fill="none" stroke="#ff5a36" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${el('T','<path d="M52 16H268"/>')}${el('G','<path d="M92 14l13 10 13-10 13 10 13-10 13 10 13-10 13 10 13-10"/>')}${el('B','<path d="M52 170H268"/>')}${el('C','<circle cx="160" cy="92" r="34"/>')}</g>`
  +(f.p.includes('F')?`<g fill="#5b6468">${[0,120,240].map(a=>`<path transform="rotate(${a} 160 92)" d="M160 92c-12-9-10-25 0-26 10 1 12 17 0 26z"/>`).join('')}</g>`:'')
  +[1,2,3,4,5].map(l=>{const on=d.lv.includes(l);return `<text x="8" y="${y(l)+4}" ${on?'style="fill:#fff;font-size:17px;font-weight:800"':''}>${l}</text><path d="M30 ${y(l)}H${on?290:44}${on?'':'M276 '+y(l)+'H290'}" stroke="${on?'#f5f2ee':'#5a5651'}" stroke-width="${on?3:2}"/>`+(on?`<path d="M66 ${y(l)-13}l6 12H248l6-12" fill="#d8d2cb" stroke="#f5f2ee" stroke-width="3" stroke-linejoin="round"/>`:'')}).join('');
- $('big').innerHTML=`<div><b>${q.length>1?q[0][1]+'→'+q[1][1]:q[0][1]}°</b><span>temperatură</span></div><div><b>${d.lv.join(' și ')}</b><span>${d.lv.length>1?'niveluri':'nivelul tăvii'}</span></div><div><b>${dur(d).replace(/ (min|h)$/,'')}</b><span>${dur(d).endsWith('h')?'ore':'minute'}</span></div>`;
- $('fn').innerHTML=icon(f)+`<span>${f.n}</span>`;
+ $('big').innerHTML=`<div><b>${q.length>1&&q[0][1]!==q[1][1]?q[0][1]+'→'+q[1][1]:q[0][1]}°</b><span>temperatură</span></div><div><b>${d.lv.join(' și ')}</b><span>${d.lv.length>1?'niveluri':'nivelul tăvii'}</span></div><div><b>${dur(d).replace(/ (min|h)$/,'')}</b><span>${dur(d).endsWith('h')?'ore':'minute'}</span></div>`;
+ $('fn').innerHTML=icon(f)+`<span>${f.n}${q[1]&&q[1][0]!==q[0][0]?', apoi doar jos':''}</span>`;
  $('src').textContent=d.src;$('kg').hidden=!d.kg;if(d.kg)$('kv').textContent=ro(kg[d.id])+' kg';
  const li=[];
  if(d.pre)li.push(`<li><b>Preîncălzește la ${q[0][1]}°</b>Cuptorul gol, până se stinge becul de temperatură.</li>`);
  if(d.heat)li.push(`<li><b>Încălzește grillul ${d.heat} minute</b></li>`);
- q.forEach((c,i)=>li.push(`<li><b>${c[1]}°, ${rg(c[2],c[3])} minute</b>${c[4]}<br><button class="st0" id="s${i}" data-t="${c[2]}">Pornește ${c[2]} min</button></li>`));
+ q.forEach((c,i)=>li.push(`<li><b>${c[0]!==q[0][0]?'Doar căldură jos, ':''}${c[1]}°, ${rg(c[2],c[3])} minute</b>${c[4]}<br><button class="st0" id="s${i}" data-t="${c[2]}">Pornește ${c[2]} min</button></li>`));
  if(d.ok||d.end)li.push(`<li><b>${d.ok?`Gata la minimum ${d.ok}° în mijloc`:'Bine de știut'}</b>${d.end||'Măsoară cu un termometru de carne.'}</li>`);
  $('steps').innerHTML=li.join('');
  $('steps').querySelectorAll('[data-t]').forEach((b,i)=>b.onclick=()=>{tim={end:Date.now()+b.dataset.t*6e4,n:d.n+(q.length>1?`, pasul ${i+1}`:'')};LS.set('tm',tim);buzz(35);setK(i);wake();tick()});
