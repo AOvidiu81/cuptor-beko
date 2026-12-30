@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 header.w{padding-block:22px 16px}h1{font-size:32px;line-height:1.05;font-weight:800}header p{color:var(--soft);margin-top:6px}
 .steel{background:repeating-linear-gradient(0deg,#0000 0 2px,#ffffff14 2px 3px),linear-gradient(100deg,#a9a6a2,#d9d6d2 35%,#b9b6b2 60%,#e2dfdb 80%,#a5a29e);padding:18px 0 22px;color:#1b1a19}
-.scr{background:#0b0b0c;color:#f5f2ee;border-radius:16px;box-shadow:0 0 0 2px #2b2a29,0 6px 14px #0005;padding:16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px 20px;align-items:center;max-width:720px;margin:auto}
+.scr{background:#0b0b0c;color:#f5f2ee;border-radius:16px;box-shadow:0 0 0 2px #2b2a29,0 6px 14px #0005;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 20px;align-items:center;max-width:720px;margin:auto}
 .scr h2{font-size:clamp(20px,5vw,30px);line-height:1.1;font-weight:800}
 #t{font-size:clamp(48px,14vw,92px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
 #t.txt{font-size:clamp(24px,6.5vw,42px)}
@@ -31,7 +31,9 @@ header.w{padding-block:22px 16px}h1{font-size:32px;line-height:1.05;font-weight:
 .gh{font-size:clamp(48px,14vw,92px);line-height:1;font-weight:800}.gh.s{font-size:clamp(24px,6.5vw,42px)}
 .ex{background:#0b0b0c;color:#f5f2ee;border-radius:16px;padding:14px 16px;max-width:720px;margin:18px auto 0}.ex p+p{margin-top:4px;color:#d8d2cb}
 #oven .el{stroke:#3b3836;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}#oven .on{stroke:#ff5a36;filter:drop-shadow(0 0 5px #ff5a36)}
-#oven .fan{fill:#3b3836;transform-origin:100px 72px}#oven .fan.on{fill:#dfe9ee;filter:none;animation:r 1.6s linear infinite}
+#oven .fan{fill:#3b3836;transform-origin:165px 92px}#oven text{font:700 20px "Sofia Sans",sans-serif;fill:#8b847d;text-anchor:middle}#oven .now{font-size:34px;font-weight:800;fill:#fff}#lv{grid-column:1/-1;margin-top:-10px;color:#d8d2cb;min-height:26px}
+#rs{display:flex;gap:8px;max-width:560px;margin:16px auto 0}#rs button{flex:1;min-height:46px;border:2px solid #1b1a19;border-radius:10px;background:none;font-weight:600}#rs [aria-pressed=true]{background:#1b1a19;color:#fff}#oven .fan.on{fill:#dfe9ee;filter:none;animation:r 1.6s linear infinite}
+#oven [data-p=G]:not(.on){display:none}#oven [data-p=R].on{stroke:#f5f2ee}#oven [data-p=W].on,#oven [data-p=S].on{stroke:#8fd0ee}
 #oven .x{display:none}#oven .x.on{display:block;filter:none}
 @keyframes r{to{transform:rotate(360deg)}}
 .kn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px;margin:18px auto 0;text-align:center;font-weight:600}
@@ -56,10 +58,7 @@ nav a[aria-current]{background:var(--ink);color:var(--bg)}
 #pic{width:100%}#pic text{font:600 11px "Sofia Sans",sans-serif;fill:#a8a19a}
 .big{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr) minmax(0,1.25fr);gap:10px;margin-top:12px}.big b{display:block;font-size:clamp(20px,5.6vw,30px);letter-spacing:-.02em;line-height:1.1;font-weight:800;white-space:nowrap}.big span{color:#c5beb7;font-size:15px}
 .fn{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:600;font-size:18px}.fn .ic{width:40px;height:40px;flex:none}
-.set{margin-top:16px;border-top:1px solid #3a3734;padding-top:14px}.set>b{display:block;font-size:18px}
-#ps{display:flex;gap:8px;margin-top:10px}#ps button{flex:1;min-height:44px;border:1px solid #5a5651;border-radius:10px;background:none;color:inherit;font-weight:600}#ps [aria-pressed=true]{background:#f5f2ee;color:#0b0b0c}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px;text-align:center;font-weight:600}
-.two .k{cursor:default;touch-action:auto;max-width:200px}.two .k>circle:first-child{fill:#ff7350}.two .rot{transform-origin:100px 107px;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+#set{width:100%;min-height:54px;margin-top:16px;border:0;border-radius:12px;background:#ff7350;color:#1b0a05;font-weight:800;font-size:19px}
 .kg{display:flex;align-items:center;gap:12px;margin-bottom:14px}.kg b{font-size:22px;min-width:74px;text-align:center}.kg button,.st0{min-height:46px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:600;padding:0 16px}
 .kg button{width:50px;font-size:22px;padding:0}
 #steps{list-style:none;margin:0;padding:0}#steps li{padding:12px 0;border-top:1px solid var(--line)}#steps li:first-child{border:0;padding-top:0}
@@ -75,7 +74,7 @@ nav a[aria-current]{background:var(--ink);color:var(--bg)}
 <label class="lab" for="dish">Ce gătești?</label><select id="dish"></select>
 <div class="cook"><div>
 <div class="dark"><svg id="pic" viewBox="0 0 300 186" role="img" aria-label="Poziția tăvii în cuptor"></svg><div class="big" id="big"></div><div class="fn" id="fn"></div>
-<div class="set"><b>Pune butoanele așa</b><div id="ps"></div><div class="two"><div>Funcție<svg class="k" id="cm" viewBox="0 0 200 200" role="img"></svg></div><div>Temperatură<svg class="k" id="ct" viewBox="0 0 200 200" role="img"></svg></div></div></div></div>
+<button id="set">Setează butoane</button></div>
 <p class="src" id="src"></p></div>
 <div><div class="kg" id="kg"><span>Greutate</span><button id="k0" aria-label="Mai puțin">−</button><b id="kv"></b><button id="k1" aria-label="Mai mult">+</button></div>
 <ol id="steps"></ol><div id="tm" hidden><div><b id="tl"></b><span id="tn"></span></div><button id="tx">Oprește</button></div>
@@ -84,23 +83,24 @@ nav a[aria-current]{background:var(--ink);color:var(--bg)}
 <div id="v-butoane" hidden><p class="w" style="padding-bottom:14px;color:var(--soft)">Rotește butoanele cu degetul sau apasă − și +.</p>
 <section class="steel"><div class="w">
 <div class="scr" aria-live="polite">
-<svg id="oven" viewBox="0 0 200 144" role="img" aria-label="Ce lucrează în cuptor">
-<rect x="4" y="4" width="192" height="136" rx="10" fill="#171615" stroke="#5a5651" stroke-width="3"/>
-<path class="el" data-p="T" d="M24 20H176"/><path class="el" data-p="G" d="M54 32l11.500 10 11.500-10 11.500 10 11.500-10 11.500 10 11.500-10 11.500 10 11.500-10"/>
-<circle class="el" data-p="C" cx="100" cy="72" r="26"/>
-<g class="fan" data-p="F"><path id="b" d="M100 72c-9-7-8-19 0-20 8 1 9 13 0 20z"/><use href="#b" transform="rotate(120 100 72)"/><use href="#b" transform="rotate(240 100 72)"/></g>
-<path class="el" data-p="B" d="M24 126H176"/>
-<g class="x" data-p="R" stroke="#f5f2ee" stroke-width="4" stroke-linecap="round" fill="#b5683a"><path d="M30 90H170"/><ellipse cx="100" cy="90" rx="34" ry="14" stroke="none"/></g>
-<g class="x" data-p="W" fill="none" stroke="#8fd0ee" stroke-width="4" stroke-linecap="round"><path d="M44 98v12H156V98M70 90q-7-8 0-16t0-16M130 90q-7-8 0-16t0-16"/></g>
-<g class="x" data-p="S" stroke="#8fd0ee" stroke-width="4" stroke-linecap="round"><path d="M42 58V86M30 65L54 79M54 65L30 79M158 58V86M146 65L170 79M170 65L146 79"/></g>
+<svg id="oven" viewBox="0 0 300 186" role="img" aria-label="Ce lucrează în cuptor și poziția tăvii">
+<rect x="34" y="4" width="262" height="178" rx="12" fill="#171615" stroke="#5a5651" stroke-width="3"/>
+<path class="el" data-p="T" d="M62 17H268"/><path class="el" data-p="G" d="M97 16l13 10 13-10 13 10 13-10 13 10 13-10 13 10 13-10 13 10 13-10"/>
+<circle class="el" data-p="C" cx="165" cy="92" r="34"/>
+<g class="fan" data-p="F"><path id="b" d="M165 92c-12-9-10-25 0-26 10 1 12 17 0 26z"/><use href="#b" transform="rotate(120 165 92)"/><use href="#b" transform="rotate(240 165 92)"/></g>
+<path class="el" data-p="B" d="M62 170H268"/><g id="rails"></g>
+<g class="x" data-p="R" stroke="#f5f2ee" stroke-width="5" stroke-linecap="round" fill="#b5683a"><path d="M50 84H282"/><ellipse cx="165" cy="84" rx="50" ry="19" stroke="none"/></g>
+<g class="x" data-p="W" fill="none" stroke="#8fd0ee" stroke-width="5" stroke-linecap="round"><path d="M110 92q-9-10 0-20t0-20M165 92q-9-10 0-20t0-20M220 92q-9-10 0-20t0-20"/></g>
+<g class="x" data-p="S" stroke="#8fd0ee" stroke-width="5" stroke-linecap="round"><path d="M85 46V78M71 54L99 70M99 54L71 70M245 46V78M231 54L259 70M259 54L231 70"/></g>
 </svg>
 <div><div class="st"><span class="gh" aria-hidden="true">250°</span><span class="gh s" aria-hidden="true">Alege temperatura</span><div id="t"></div></div><div id="now"></div><div id="bar"><i></i></div></div>
-<h2 id="n"></h2>
+<h2 id="n"></h2><p id="lv"></p>
 </div>
 <div class="kn">
 <div>Funcție<svg class="k" id="km" viewBox="0 0 200 200" tabindex="0" role="slider" aria-label="Funcție" aria-valuemin="0" aria-valuemax="8"></svg><div class="pm"><button id="m0" aria-label="Funcția anterioară">−</button><button id="m1" aria-label="Funcția următoare">+</button></div></div>
 <div>Temperatură<svg class="k" id="kt" viewBox="0 0 200 200" tabindex="0" role="slider" aria-label="Temperatură" aria-valuemin="0" aria-valuemax="250"></svg><div class="pm"><button id="t0" aria-label="Scade temperatura">−</button><button id="t1" aria-label="Crește temperatura">+</button></div></div>
 </div>
+<div id="rs" hidden></div>
 <div class="ex" id="ex" aria-live="polite"></div>
 <p class="hint">Temperatura din cuptor și încălzirea sunt simulate și accelerate.</p>
 </div></section>
@@ -124,14 +124,14 @@ const $=i=>document.getElementById(i);
 // p: T sus, B jos, F ventilator, C rezistență circulară, G grill, R frigare, W apă, S decongelare
 const M=[
 {n:'Oprit',p:'',d:'Alege o funcție ca să pornești cuptorul.',g:''},
-{n:'Decongelare',p:'SF',s:0,d:'Merge doar ventilatorul, fără căldură.',g:'Pentru: fructe și legume congelate mărunte, răcit mâncarea gătită. Carnea se decongelează mai sigur în frigider.'},
-{n:'Sus + jos',p:'TB',s:180,d:'Căldură clasică de sus și de jos, fără ventilator.',g:'Pentru: cozonac, prăjituri, budinci la cuptor. O singură tavă.'},
-{n:'Sus + jos cu ventilator',p:'TBF',s:170,d:'Căldura de sus și de jos e împrăștiată repede și egal de ventilator.',g:'Pentru: plăcinte, legume la tavă, fripturi. O singură tavă, cu circa 20° mai puțin decât la sus + jos.'},
-{n:'Aer cald',p:'CF',s:160,d:'Încălzește rezistența din spate, iar ventilatorul duce aerul cald peste tot.',g:'Pentru: mai multe tăvi odată, fursecuri. De obicei nu cere preîncălzire.'},
-{n:'Căldură jos / curățare',p:'WB',s:100,d:'Lucrează doar rezistența de jos. Bună pentru pizza și pentru rumenit dedesubt.',g:'Curățare: scoate accesoriile, pune 500 ml apă în tavă pe nivelul 2, 100°, 25 de minute. Deschide atent, iese abur fierbinte, apoi șterge.'},
-{n:'Grill cu ventilator',p:'GF',s:200,d:'Grill mai blând, cu aerul împrăștiat de ventilator.',g:'Pentru: porții mici și medii. Întoarce la jumătatea timpului. Ușa închisă, o tavă dedesubt pentru grăsime.'},
-{n:'Grill cu frigare',p:'GR',s:250,d:'Grill la putere mare, cu frigarea rotativă.',g:'Pentru: pui la frigare, bucăți mari de carne. Ușa închisă, o tavă dedesubt pentru grăsime.'},
-{n:'Gătire 3D',p:'TBCF',s:180,d:'Lucrează împreună căldura de sus, cea de jos și aerul cald, ca să coacă repede și egal pe toate părțile.',g:'Pentru: plăcinte, tăvi pline. O singură tavă.'}];
+{n:'Decongelare',lv:[3],p:'SF',s:0,d:'Merge doar ventilatorul, fără căldură.',g:'Pentru: fructe și legume congelate mărunte, răcit mâncarea gătită. Carnea se decongelează mai sigur în frigider.'},
+{n:'Sus + jos',lv:[3],p:'TB',s:180,d:'Căldură clasică de sus și de jos, fără ventilator.',g:'Pentru: cozonac, prăjituri, budinci la cuptor. O singură tavă.'},
+{n:'Sus + jos cu ventilator',lv:[3],p:'TBF',s:170,d:'Căldura de sus și de jos e împrăștiată repede și egal de ventilator.',g:'Pentru: plăcinte, legume la tavă, fripturi. O singură tavă, cu circa 20° mai puțin decât la sus + jos.'},
+{n:'Aer cald',lv:[2],p:'CF',s:160,d:'Încălzește rezistența din spate, iar ventilatorul duce aerul cald peste tot.',g:'Pentru: mai multe tăvi odată, fursecuri. De obicei nu cere preîncălzire.'},
+{n:'Căldură jos / curățare',lv:[2],p:'WB',s:100,d:'Lucrează doar rezistența de jos. Bună pentru pizza și pentru rumenit dedesubt.',g:'Curățare: scoate accesoriile, pune 500 ml apă în tavă pe nivelul 2, 100°, 25 de minute. Deschide atent, iese abur fierbinte, apoi șterge.'},
+{n:'Grill cu ventilator',lv:[4],p:'GF',s:200,d:'Grill mai blând, cu aerul împrăștiat de ventilator.',g:'Pentru: porții mici și medii. Întoarce la jumătatea timpului. Ușa închisă, o tavă dedesubt pentru grăsime.'},
+{n:'Grill cu frigare',lv:[1],p:'GR',s:250,d:'Grill la putere mare, cu frigarea rotativă.',g:'Pentru: pui la frigare, bucăți mari de carne. Ușa închisă, o tavă dedesubt pentru grăsime.'},
+{n:'Gătire 3D',lv:[2],p:'TBCF',s:180,d:'Lucrează împreună căldura de sus, cea de jos și aerul cald, ca să coacă repede și egal pe toate părțile.',g:'Pentru: plăcinte, tăvi pline. O singură tavă.'}];
 const V=[0,75];for(let v=100;v<=250;v+=10){V.push(v);if(v===170)V.push(175)}
 const A=v=>v?v<100?60:90+(v-100)*1.4:0;
 const fan='<path d="M12 12c-2.200-1.700-2-4.600 0-4.900 2 .3 2.200 3.200 0 4.900z"/>';
@@ -144,6 +144,8 @@ $('km').innerHTML=knob(M.map((m,i)=>at(i*40,i?icon(m,'x="87" y="22" width="26" h
 $('kt').innerHTML=knob(V.filter(v=>v!==175).map(v=>at(A(v),[0,75,100,150,200,250].includes(v)?`<text x="100" y="40" style="font-size:15px">${v===250?'max':v}</text>`:'<circle cx="100" cy="35" r="2.500" fill="#fff"/>')).join(''));
 $('l').innerHTML=M.slice(1).map((m,i)=>`<button id="f${i+1}">${icon(m)}<span><b>${m.n}</b><span>${m.d}</span><span>${m.g}</span></span></button>`).join('');
 $('ex').innerHTML=M.map(f=>`<div><p>${f.d}</p><p>${f.g}</p></div>`).join('');
+let rec=null; // preparatul trimis din Gătit: {d, i, set}
+const rails=lv=>[1,2,3,4,5].map(l=>{const y=164-l*25,on=lv.includes(l);return `<text x="16" y="${y+(on?11:7)}" ${on?'class="now"':''}>${l}</text><path d="M40 ${y}H${on?290:54}${on?'':'M276 '+y+'H290'}" stroke="${on?'#f5f2ee':'#5a5651'}" stroke-width="${on?4:2}"/>`+(on?`<path d="M72 ${y-14}l6 13H252l6-13" fill="#d8d2cb" stroke="#f5f2ee" stroke-width="3" stroke-linejoin="round"/>`:'')}).join('');
 let done=false,m=3,t=V.indexOf(180),cur=112;
 const rot=(id,a)=>$(id).querySelector('.rot').setAttribute('transform',`rotate(${a} 100 107)`);
 const live=()=>{
@@ -155,6 +157,7 @@ const live=()=>{
  $('bar').firstChild.style.width=heat?Math.min(100,cur/goal*100)+'%':0};
 const draw=()=>{
  const f=M[m],v=V[t],heat=m>1&&v>0,T=$('t');
+ const lv=rec?rec.d.lv:f.lv||[];$('rails').innerHTML=rails(lv);$('lv').textContent=!lv.length?'Fără tavă':(lv.length>1?'Tăvile pe nivelurile ':'Tava pe nivelul ')+lv.join(' și ')+(rec?' · '+rec.d.n:'');
  rot('km',m*40);rot('kt',A(v));
  const big=x=>`<text x="100" y="119" style="font-size:34px;font-weight:800">${x}</text>`;
  $('km').querySelector('.mid').innerHTML=m?icon(f,'x="75" y="82" width="50" height="50"'):big(0);
@@ -162,14 +165,14 @@ const draw=()=>{
  T.className=m>1&&v?'':'txt';
  T.textContent=!m?new Date().toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'}):m===1?'Fără căldură':v?v+'°':'Alege temperatura';
  $('n').textContent=f.n;[...$('ex').children].forEach((e,i)=>e.className=i===m?'on':'');
- for(const e of document.querySelectorAll('#oven [data-p]')){const p=e.dataset.p;e.classList.toggle('on',f.p.includes(p)&&(heat||'FRWS'.includes(p)))}
+ for(const e of document.querySelectorAll('#oven [data-p]')){const p=e.dataset.p;e.classList.toggle('on',f.p.includes(p)&&!(p==='R'&&rec)&&(heat||'FRWS'.includes(p)))}
  $('km').setAttribute('aria-valuenow',m);$('km').setAttribute('aria-valuetext',f.n);
  $('kt').setAttribute('aria-valuenow',v);$('kt').setAttribute('aria-valuetext',v?v+' grade':'oprit');
  M.forEach((_,i)=>i&&$('f'+i).setAttribute('aria-pressed',i===m));live()};
 // vibrație: ms sau model; pe telefoane fără suport rămâne doar mișcarea butonului
 const buzz=(p,...ids)=>{try{navigator.vibrate?.(p)}catch{}
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const i of ids)$(i).animate([{transform:'translateX(0)'},{transform:'translateX(-2px)'},{transform:'translateX(2px)'},{transform:'translateX(0)'}],{duration:110})};
-const sm=i=>{m=(i+9)%9;draw();buzz(35,'km')},st=i=>{const o=t;t=Math.max(0,Math.min(V.length-1,i));draw();if(t!==o)buzz(20,'kt')};
+const sm=i=>{rec=null;$('rs').hidden=true;m=(i+9)%9;draw();buzz(35,'km')},st=i=>{const o=t;t=Math.max(0,Math.min(V.length-1,i));draw();if(t!==o)buzz(20,'kt')};
 const bind=(id,get,set,step)=>{const k=$(id);let last=null,raw=0;
  const ang=e=>{const r=k.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height*.535,e.clientX-r.left-r.width/2)*180/Math.PI};
  k.addEventListener('pointerdown',e=>{k.setPointerCapture(e.pointerId);last=ang(e);raw=get()});
@@ -179,7 +182,7 @@ const bind=(id,get,set,step)=>{const k=$(id);let last=null,raw=0;
 bind('km',()=>m*40,a=>{const i=((Math.round(a/40)%9)+9)%9;if(i!==m)sm(i);return a},d=>sm(m+d));
 bind('kt',()=>A(V[t]),a=>{a=Math.max(0,Math.min(300,a));let b=0;V.forEach((v,i)=>{if(Math.abs(A(v)-a)<Math.abs(A(V[b])-a))b=i});if(b!==t)st(b);return a},d=>st(t+d));
 $('m0').onclick=()=>sm(m-1);$('m1').onclick=()=>sm(m+1);$('t0').onclick=()=>st(t-1);$('t1').onclick=()=>st(t+1);
-M.forEach((f,i)=>{if(i)$('f'+i).onclick=()=>{m=i;if(f.s)t=V.reduce((b,v,j)=>Math.abs(v-f.s)<Math.abs(V[b]-f.s)?j:b,0);draw();buzz(35,'km','kt');document.querySelector('.steel').scrollIntoView({block:'start'})}});
+M.forEach((f,i)=>{if(i)$('f'+i).onclick=()=>{rec=null;$('rs').hidden=true;m=i;if(f.s)t=V.reduce((b,v,j)=>Math.abs(v-f.s)<Math.abs(V[b]-f.s)?j:b,0);draw();buzz(35,'km','kt');document.querySelector('.steel').scrollIntoView({block:'start'})}});
 // ---- Gătit: [funcție, temperatură, minute min, minute max, text]
 const MAN='Din tabelul de coacere al manualului Beko FSMT61330DXT. Timpii sunt orientativi.';
 const R=[
@@ -200,16 +203,12 @@ const R=[
 {id:'fursecuri2',n:'Fursecuri, două tăvi',lv:[1,5],pre:1,s:[[4,175,25,30,'Tava mai adâncă sus.']],src:MAN},
 {id:'dospit',n:'Aluat dospit',lv:[2],pre:1,s:[[2,200,35,45,'']],src:MAN}];
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('cuptor.'+k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem('cuptor.'+k,JSON.stringify(v))}catch{}}};
-$('cm').innerHTML=$('km').innerHTML;$('ct').innerHTML=$('kt').innerHTML;for(const i of['cm','ct'])$(i).querySelector('.rot').removeAttribute('transform');
-// rotește butoanele la pasul i al preparatului
-const setK=i=>{const q=st0(d),c=q[i];m=c[0];t=V.indexOf(c[1]);
- $('cm').querySelector('.rot').style.transform=`rotate(${m*40}deg)`;$('ct').querySelector('.rot').style.transform=`rotate(${A(c[1])}deg)`;
- $('cm').querySelector('.mid').innerHTML=icon(M[m],'x="75" y="82" width="50" height="50"');
- $('ct').querySelector('.mid').innerHTML=`<text x="100" y="119" style="font-size:34px;font-weight:800">${c[1]}°</text>`;
- $('cm').setAttribute('aria-label','Butonul de funcții pe '+M[m].n);$('ct').setAttribute('aria-label',`Butonul de temperatură pe ${c[1]} grade`);
- $('ps').hidden=q.length<2;$('ps').innerHTML=q.length<2?'':q.map((x,j)=>`<button id="p${j}" aria-pressed="${j===i}">Pasul ${j+1}: ${x[1]}°</button>`).join('');
- if(q.length>1)q.forEach((x,j)=>$('p'+j).onclick=()=>{setK(j);buzz(35)});
+// pune butoanele pentru pasul i al preparatului ales
+const setK=(i,d2=d)=>{const q=st0(d2),c=q[i];m=c[0];t=V.indexOf(c[1]);rec={d:d2,i};
+ $('rs').hidden=q.length<2;$('rs').innerHTML=q.length<2?'':q.map((x,j)=>`<button id="p${j}" aria-pressed="${j===i}">Pasul ${j+1}: ${x[1]}°</button>`).join('');
+ if(q.length>1)q.forEach((x,j)=>$('p'+j).onclick=()=>{setK(j,d2);buzz(35,'km','kt')});
  draw()};
+$('set').onclick=()=>{setK(0);location.hash='butoane';buzz(35,'km','kt')};
 let d=R.find(x=>x.id===LS.get('fel'))||R[0],kg={pui:1.5,ceafa:1.5,...LS.get('kg',{})},tim=LS.get('tm',null),lock;
 const st0=x=>typeof x.s==='function'?x.s(kg[x.id]):x.s,rg=(a,b)=>a===b?a:a+'–'+b,ro=n=>String(n).replace('.',',');
 const dur=x=>{const q=st0(x),a=q.reduce((p,c)=>p+c[2],0),b=q.reduce((p,c)=>p+c[3],0),h=v=>Math.floor(v/60)+':'+String(v%60).padStart(2,'0');return b<100?rg(a,b)+' min':a===b?h(a)+' h':h(a)+'–'+h(b)+' h'};
@@ -235,7 +234,7 @@ const cook=()=>{
  $('note').value=LS.get('note.'+d.id,'');
  $('all').innerHTML=R.map(x=>`<button id="d-${x.id}" aria-pressed="${x===d}"><b>${x.n}</b><span>${st0(x)[0][1]}° · nivel ${x.lv.join('+')} · ${dur(x)}</span></button>`).join('');
  R.forEach(x=>$('d-'+x.id).onclick=()=>{pick(x);scrollTo({top:0})});
- setK(0)};
+};
 const pick=x=>{d=x;LS.set('fel',x.id);cook();buzz(25)};
 $('dish').onchange=e=>pick(R.find(x=>x.id===e.target.value));
 $('note').oninput=e=>LS.set('note.'+d.id,e.target.value);
@@ -250,7 +249,7 @@ const tick=()=>{$('tm').hidden=!tim;if(!tim)return;const l=Math.ceil((tim.end-Da
 $('tx').onclick=()=>{tim=null;LS.set('tm',null);try{lock?.release()}catch{}tick()};
 addEventListener('visibilitychange',()=>{if(!document.hidden&&tim&&!tim.rang)wake()});
 const view=()=>{const v=['gatit','butoane','ceas'].find(x=>'#'+x===location.hash)||'gatit';for(const x of['gatit','butoane','ceas'])$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
-addEventListener('hashchange',view);view();cook();tick();setInterval(tick,500);
+addEventListener('hashchange',view);view();cook();setK(0);tick();setInterval(tick,500);
 const h=window.claude?.hot;h?.snapshot?.(()=>({m,t,cur}));
 const start=d=>{if(M[d?.m]&&V[d?.t]!==undefined){m=d.m;t=d.t;cur=+d.cur||22}draw();setInterval(()=>m?live():draw(),400)};
 h?.ready?h.ready(start):start(h?.data);
