@@ -56,6 +56,10 @@ nav a[aria-current]{background:var(--ink);color:var(--bg)}
 #pic{width:100%}#pic text{font:600 11px "Sofia Sans",sans-serif;fill:#a8a19a}
 .big{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr) minmax(0,1.25fr);gap:10px;margin-top:12px}.big b{display:block;font-size:clamp(20px,5.6vw,30px);letter-spacing:-.02em;line-height:1.1;font-weight:800;white-space:nowrap}.big span{color:#c5beb7;font-size:15px}
 .fn{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:600;font-size:18px}.fn .ic{width:40px;height:40px;flex:none}
+.set{margin-top:16px;border-top:1px solid #3a3734;padding-top:14px}.set>b{display:block;font-size:18px}
+#ps{display:flex;gap:8px;margin-top:10px}#ps button{flex:1;min-height:44px;border:1px solid #5a5651;border-radius:10px;background:none;color:inherit;font-weight:600}#ps [aria-pressed=true]{background:#f5f2ee;color:#0b0b0c}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px;text-align:center;font-weight:600}
+.two .k{cursor:default;touch-action:auto;max-width:200px}.two .k>circle:first-child{fill:#ff7350}.two .rot{transform-origin:100px 107px;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
 .kg{display:flex;align-items:center;gap:12px;margin-bottom:14px}.kg b{font-size:22px;min-width:74px;text-align:center}.kg button,.st0{min-height:46px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:600;padding:0 16px}
 .kg button{width:50px;font-size:22px;padding:0}
 #steps{list-style:none;margin:0;padding:0}#steps li{padding:12px 0;border-top:1px solid var(--line)}#steps li:first-child{border:0;padding-top:0}
@@ -70,7 +74,8 @@ nav a[aria-current]{background:var(--ink);color:var(--bg)}
 <main class="w" id="v-gatit">
 <label class="lab" for="dish">Ce gătești?</label><select id="dish"></select>
 <div class="cook"><div>
-<div class="dark"><svg id="pic" viewBox="0 0 300 186" role="img" aria-label="Poziția tăvii în cuptor"></svg><div class="big" id="big"></div><div class="fn" id="fn"></div></div>
+<div class="dark"><svg id="pic" viewBox="0 0 300 186" role="img" aria-label="Poziția tăvii în cuptor"></svg><div class="big" id="big"></div><div class="fn" id="fn"></div>
+<div class="set"><b>Pune butoanele așa</b><div id="ps"></div><div class="two"><div>Funcție<svg class="k" id="cm" viewBox="0 0 200 200" role="img"></svg></div><div>Temperatură<svg class="k" id="ct" viewBox="0 0 200 200" role="img"></svg></div></div></div></div>
 <p class="src" id="src"></p></div>
 <div><div class="kg" id="kg"><span>Greutate</span><button id="k0" aria-label="Mai puțin">−</button><b id="kv"></b><button id="k1" aria-label="Mai mult">+</button></div>
 <ol id="steps"></ol><div id="tm" hidden><div><b id="tl"></b><span id="tn"></span></div><button id="tx">Oprește</button></div>
@@ -127,7 +132,7 @@ const M=[
 {n:'Grill cu ventilator',p:'GF',s:200,d:'Grill mai blând, cu aerul împrăștiat de ventilator.',g:'Pentru: porții mici și medii. Întoarce la jumătatea timpului. Ușa închisă, o tavă dedesubt pentru grăsime.'},
 {n:'Grill cu frigare',p:'GR',s:250,d:'Grill la putere mare, cu frigarea rotativă.',g:'Pentru: pui la frigare, bucăți mari de carne. Ușa închisă, o tavă dedesubt pentru grăsime.'},
 {n:'Gătire 3D',p:'TBCF',s:180,d:'Lucrează împreună căldura de sus, cea de jos și aerul cald, ca să coacă repede și egal pe toate părțile.',g:'Pentru: plăcinte, tăvi pline. O singură tavă.'}];
-const V=[0,75];for(let v=100;v<=250;v+=10)V.push(v);
+const V=[0,75];for(let v=100;v<=250;v+=10){V.push(v);if(v===170)V.push(175)}
 const A=v=>v?v<100?60:90+(v-100)*1.4:0;
 const fan='<path d="M12 12c-2.200-1.700-2-4.600 0-4.900 2 .3 2.200 3.200 0 4.900z"/>';
 const fans=[0,120,240].map(a=>`<g transform="rotate(${a} 12 12)">${fan}</g>`).join('');
@@ -136,7 +141,7 @@ const icon=(m,x='')=>{const p=m.p==='SF'?'S':m.p;return `<svg class="ic" viewBox
 const knob=(ring)=>`<circle cx="100" cy="6" r="5" fill="#1b1a19"/><circle cx="100" cy="107" r="90" fill="#19181a"/><g class="rot">${ring}<circle cx="100" cy="107" r="54" fill="#2b292b" stroke="#48454a" stroke-width="2"/><path d="M100 57V65" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g><g class="mid"></g>`;
 const at=(a,s)=>`<g transform="rotate(${-a} 100 107)">${s}</g>`;
 $('km').innerHTML=knob(M.map((m,i)=>at(i*40,i?icon(m,'x="87" y="22" width="26" height="26"'):'<text x="100" y="42" style="font-size:20px">0</text>')).join(''));
-$('kt').innerHTML=knob(V.map(v=>at(A(v),[0,75,100,150,200,250].includes(v)?`<text x="100" y="40" style="font-size:15px">${v===250?'max':v}</text>`:'<circle cx="100" cy="35" r="2.500" fill="#fff"/>')).join(''));
+$('kt').innerHTML=knob(V.filter(v=>v!==175).map(v=>at(A(v),[0,75,100,150,200,250].includes(v)?`<text x="100" y="40" style="font-size:15px">${v===250?'max':v}</text>`:'<circle cx="100" cy="35" r="2.500" fill="#fff"/>')).join(''));
 $('l').innerHTML=M.slice(1).map((m,i)=>`<button id="f${i+1}">${icon(m)}<span><b>${m.n}</b><span>${m.d}</span><span>${m.g}</span></span></button>`).join('');
 $('ex').innerHTML=M.map(f=>`<div><p>${f.d}</p><p>${f.g}</p></div>`).join('');
 let done=false,m=3,t=V.indexOf(180),cur=112;
@@ -195,6 +200,16 @@ const R=[
 {id:'fursecuri2',n:'Fursecuri, două tăvi',lv:[1,5],pre:1,s:[[4,175,25,30,'Tava mai adâncă sus.']],src:MAN},
 {id:'dospit',n:'Aluat dospit',lv:[2],pre:1,s:[[2,200,35,45,'']],src:MAN}];
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('cuptor.'+k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem('cuptor.'+k,JSON.stringify(v))}catch{}}};
+$('cm').innerHTML=$('km').innerHTML;$('ct').innerHTML=$('kt').innerHTML;for(const i of['cm','ct'])$(i).querySelector('.rot').removeAttribute('transform');
+// rotește butoanele la pasul i al preparatului
+const setK=i=>{const q=st0(d),c=q[i];m=c[0];t=V.indexOf(c[1]);
+ $('cm').querySelector('.rot').style.transform=`rotate(${m*40}deg)`;$('ct').querySelector('.rot').style.transform=`rotate(${A(c[1])}deg)`;
+ $('cm').querySelector('.mid').innerHTML=icon(M[m],'x="75" y="82" width="50" height="50"');
+ $('ct').querySelector('.mid').innerHTML=`<text x="100" y="119" style="font-size:34px;font-weight:800">${c[1]}°</text>`;
+ $('cm').setAttribute('aria-label','Butonul de funcții pe '+M[m].n);$('ct').setAttribute('aria-label',`Butonul de temperatură pe ${c[1]} grade`);
+ $('ps').hidden=q.length<2;$('ps').innerHTML=q.length<2?'':q.map((x,j)=>`<button id="p${j}" aria-pressed="${j===i}">Pasul ${j+1}: ${x[1]}°</button>`).join('');
+ if(q.length>1)q.forEach((x,j)=>$('p'+j).onclick=()=>{setK(j);buzz(35)});
+ draw()};
 let d=R.find(x=>x.id===LS.get('fel'))||R[0],kg={pui:1.5,ceafa:1.5,...LS.get('kg',{})},tim=LS.get('tm',null),lock;
 const st0=x=>typeof x.s==='function'?x.s(kg[x.id]):x.s,rg=(a,b)=>a===b?a:a+'–'+b,ro=n=>String(n).replace('.',',');
 const dur=x=>{const q=st0(x),a=q.reduce((p,c)=>p+c[2],0),b=q.reduce((p,c)=>p+c[3],0),h=v=>Math.floor(v/60)+':'+String(v%60).padStart(2,'0');return b<100?rg(a,b)+' min':a===b?h(a)+' h':h(a)+'–'+h(b)+' h'};
@@ -216,11 +231,11 @@ const cook=()=>{
  q.forEach((c,i)=>li.push(`<li><b>${c[1]}°, ${rg(c[2],c[3])} minute</b>${c[4]}<br><button class="st0" id="s${i}" data-t="${c[2]}">Pornește ${c[2]} min</button></li>`));
  if(d.ok||d.end)li.push(`<li><b>${d.ok?`Gata la minimum ${d.ok}° în mijloc`:'Bine de știut'}</b>${d.end||'Măsoară cu un termometru de carne.'}</li>`);
  $('steps').innerHTML=li.join('');
- $('steps').querySelectorAll('[data-t]').forEach((b,i)=>b.onclick=()=>{tim={end:Date.now()+b.dataset.t*6e4,n:d.n+(q.length>1?`, pasul ${i+1}`:'')};LS.set('tm',tim);buzz(35);m=q[i][0];t=V.indexOf(q[i][1])<0?t:V.indexOf(q[i][1]);draw();wake();tick()});
+ $('steps').querySelectorAll('[data-t]').forEach((b,i)=>b.onclick=()=>{tim={end:Date.now()+b.dataset.t*6e4,n:d.n+(q.length>1?`, pasul ${i+1}`:'')};LS.set('tm',tim);buzz(35);setK(i);wake();tick()});
  $('note').value=LS.get('note.'+d.id,'');
  $('all').innerHTML=R.map(x=>`<button id="d-${x.id}" aria-pressed="${x===d}"><b>${x.n}</b><span>${st0(x)[0][1]}° · nivel ${x.lv.join('+')} · ${dur(x)}</span></button>`).join('');
  R.forEach(x=>$('d-'+x.id).onclick=()=>{pick(x);scrollTo({top:0})});
- m=q[0][0];const j=V.reduce((b,v,i)=>Math.abs(v-q[0][1])<Math.abs(V[b]-q[0][1])?i:b,0);t=j;draw()};
+ setK(0)};
 const pick=x=>{d=x;LS.set('fel',x.id);cook();buzz(25)};
 $('dish').onchange=e=>pick(R.find(x=>x.id===e.target.value));
 $('note').oninput=e=>LS.set('note.'+d.id,e.target.value);
